@@ -8,6 +8,10 @@ Pizzeria Amalfi closes the year with **€33,266.35** in the bank. Six weeks lat
 
 [Run locally](#local-setup) · [Reproduce the example](#reproduce-the-pizzeria-forecast) · [Explore the screens](#inside-the-workspace) · [Deploy on OpenShift](docs/deployment.md)
 
+## Bonus challenges 
+- Run the model using vLLM on Red Hat OpenShift AI.
+- Use Jupyter Notebooks on Red Hat OpenShift AI.
+
 ## Local setup
 
 Install Git and Docker with the Compose v2 plugin. On Windows or macOS, start Docker Desktop and wait for its engine to be ready. Docker builds the React frontend and Python API, starts PostgreSQL and provides a local inbox for account verification. The first build needs internet access to download images and packages.
