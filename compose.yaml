@@ -1,4 +1,28 @@
 services:
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://cfo:cfo_local_only@db:5432/cfo
+      SMTP_HOST: cfo-mail-preview
+      SMTP_PORT: 1025
+      SMTP_TLS: plain
+      SMTP_FROM: accounts@autonomous-cfo.invalid
+      SMTP_PREVIEW_INBOX_URL: http://localhost:8025
+      LLM_BASE_URL: ${CFO_COMPOSE_LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      cfo-mail-preview:
+        condition: service_started
+  cfo-mail-preview:
+    image: axllent/mailpit:v1.24.2
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
   db:
     image: postgres:16
     environment:
@@ -11,7 +35,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./sql:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cfo -d cfo"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U cfo -d cfo"]
       interval: 5s
       timeout: 5s
       retries: 10

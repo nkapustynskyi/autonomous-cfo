@@ -1,7 +1,7 @@
 import { usePreferences } from '../context/Preferences';
 import { usePeriod } from '../context/StatementPeriod';
 import React, { useEffect, useRef, useState } from 'react';
-import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import BalanceChart from './BalanceChart';
 
@@ -214,9 +214,7 @@ export default function Transactions() {
                       aria-label={tr("Show transaction details", "Pokaż szczegóły transakcji")}
                       onClick={() => setDetails(t)}
                     >
-                      <svg aria-hidden="true" viewBox={`0 0 ${faMagnifyingGlass.icon[0]} ${faMagnifyingGlass.icon[1]}`} className="transaction-details-icon">
-                        <path fill="currentColor" d={faMagnifyingGlass.icon[4]} />
-                      </svg>
+                      <Search aria-hidden="true" className="transaction-details-icon" />
                     </button>
                   </td>
                   <td><button className="btn btn-ghost" onClick={() => setEditing({...t, editPayment:true})}>{tr("Edit row","Edytuj wiersz")}</button></td>
